@@ -1,0 +1,1 @@
+import assert from 'node:assert/strict';import {retroWave,retroPresets} from '../web/retro.js';for(let name of Object.keys(retroPresets)){let b=retroWave(name);assert(b.byteLength>44);assert.equal(String.fromCharCode(...new Uint8Array(b,8,4)),'WAVE')}console.log('Jsfxr upstream WAV smoke test passed');

@@ -1,0 +1,3 @@
+import {sfxr} from '../vendor/jsfxr/sfxr.mjs';
+export const retroPresets={'Jeton':'pickupCoin','Lazer':'laserShoot','Patlama':'explosion','Güçlendirme':'powerUp','Hasar':'hitHurt','Zıplama':'jump','Seçim':'blipSelect','Tıklama':'click'};
+export function retroWave(name){if(!retroPresets[name])throw Error('Geçersiz ses');let p=sfxr.generate(retroPresets[name]);let wave=sfxr.toWave(p);let uri=wave.dataURI;if(typeof uri!=='string'||!uri.includes(','))throw Error('Jsfxr WAV çıktısı geçersiz');let bytes=Uint8Array.from(atob(uri.split(',')[1]),v=>v.charCodeAt(0));if(String.fromCharCode(...bytes.slice(0,4))!=='RIFF')throw Error('Jsfxr WAV başlığı geçersiz');return bytes.buffer}

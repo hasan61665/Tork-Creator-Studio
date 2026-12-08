@@ -17,6 +17,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm install --no-audit --no-fund
+      - name: Fetch pinned Jsfxr engine and verify synthesis
+        run: |
+          mkdir -p vendor
+          git clone https://github.com/chr15m/jsfxr.git vendor/jsfxr
+          git -C vendor/jsfxr checkout --detach b7b6aa27d62f8f356db267276bf54b451555c49d
+          mkdir -p app/src/main/assets/licenses
+          cp vendor/jsfxr/UNLICENSE app/src/main/assets/licenses/jsfxr.txt
+          npx esbuild tests/retro-smoke.js --bundle --platform=node --format=cjs --outfile=retro-smoke.cjs
+          node retro-smoke.cjs
       - run: npm test
       - run: python scripts/prepare_human.py
       - run: npm run build
@@ -47,8 +56,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v0.1.0 >/dev/null 2>&1; then
-            gh release upload v0.1.0 Tork-Creator-Studio.apk --clobber
+          if gh release view v0.2.0 >/dev/null 2>&1; then
+            gh release upload v0.2.0 Tork-Creator-Studio.apk --clobber
           else
-            gh release create v0.1.0 Tork-Creator-Studio.apk --target "$GITHUB_SHA" --title 'Tork Creator Studio v0.1' --notes 'Experimental offline creator suite. Silhouette reconstruction, not photogrammetry. Android device tests pending.' --prerelease
+            gh release create v0.2.0 Tork-Creator-Studio.apk --target "$GITHUB_SHA" --title 'Tork Creator Studio v0.2' --notes 'Offline creator suite with actual Jsfxr retro sound engine. Silhouette reconstruction, not photogrammetry. Android device tests pending.' --prerelease
           fi

@@ -4,3 +4,6 @@ app/build/
 app/src/main/assets/bundle.js
 app/src/main/assets/human.json
 app/src/main/assets/licenses/
+
+vendor/
+retro-smoke.cjs
